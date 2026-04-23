@@ -28,7 +28,7 @@ from typing import List, Dict, Any, Set, Optional
 
 # Shared tool list for CLI and all messaging platform toolsets.
 # Edit this once to update all platforms simultaneously.
-_HERMES_CORE_TOOLS = [
+_RAWCLAW_CORE_TOOLS = [
     # Web
     "web_search", "web_extract",
     # Terminal + process management
@@ -232,13 +232,13 @@ TOOLSETS = {
     },
     
     # ==========================================================================
-    # Full Hermes toolsets (CLI + messaging platforms)
+    # Full Rawclaw toolsets (CLI + messaging platforms)
     #
     # All platforms share the same core tools (including send_message,
     # which is gated on gateway running via its check_fn).
     # ==========================================================================
 
-    "hermes-acp": {
+    "rawclaw-acp": {
         "description": "Editor integration (VS Code, Zed, JetBrains) — coding-focused tools without messaging, audio, or clarify UI",
         "tools": [
             "web_search", "web_extract",
@@ -257,7 +257,7 @@ TOOLSETS = {
         "includes": []
     },
 
-    "hermes-api-server": {
+    "rawclaw-api-server": {
         "description": "OpenAI-compatible API server — full agent tools accessible via HTTP (no interactive UI tools like clarify or send_message)",
         "tools": [
             # Web
@@ -290,127 +290,127 @@ TOOLSETS = {
         "includes": []
     },
     
-    "hermes-cli": {
+    "rawclaw-cli": {
         "description": "Full interactive CLI toolset - all default tools plus cronjob management",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
     
-    "hermes-telegram": {
+    "rawclaw-telegram": {
         "description": "Telegram bot toolset - full access for personal use (terminal has safety checks)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
     
-    "hermes-discord": {
+    "rawclaw-discord": {
         "description": "Discord bot toolset - full access (terminal has safety checks via dangerous command approval)",
-        "tools": _HERMES_CORE_TOOLS + [
+        "tools": _RAWCLAW_CORE_TOOLS + [
             # Discord server introspection & management (gated on DISCORD_BOT_TOKEN via check_fn)
             "discord_server",
         ],
         "includes": []
     },
     
-    "hermes-whatsapp": {
+    "rawclaw-whatsapp": {
         "description": "WhatsApp bot toolset - similar to Telegram (personal messaging, more trusted)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
     
-    "hermes-slack": {
+    "rawclaw-slack": {
         "description": "Slack bot toolset - full access for workspace use (terminal has safety checks)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
     
-    "hermes-signal": {
+    "rawclaw-signal": {
         "description": "Signal bot toolset - encrypted messaging platform (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-bluebubbles": {
+    "rawclaw-bluebubbles": {
         "description": "BlueBubbles iMessage bot toolset - Apple iMessage via local BlueBubbles server",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-homeassistant": {
+    "rawclaw-homeassistant": {
         "description": "Home Assistant bot toolset - smart home event monitoring and control",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-email": {
-        "description": "Email bot toolset - interact with Hermes via email (IMAP/SMTP)",
-        "tools": _HERMES_CORE_TOOLS,
+    "rawclaw-email": {
+        "description": "Email bot toolset - interact with Rawclaw via email (IMAP/SMTP)",
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-mattermost": {
+    "rawclaw-mattermost": {
         "description": "Mattermost bot toolset - self-hosted team messaging (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-matrix": {
+    "rawclaw-matrix": {
         "description": "Matrix bot toolset - decentralized encrypted messaging (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-dingtalk": {
+    "rawclaw-dingtalk": {
         "description": "DingTalk bot toolset - enterprise messaging platform (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-feishu": {
+    "rawclaw-feishu": {
         "description": "Feishu/Lark bot toolset - enterprise messaging via Feishu/Lark (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-weixin": {
+    "rawclaw-weixin": {
         "description": "Weixin bot toolset - personal WeChat messaging via iLink (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-qqbot": {
+    "rawclaw-qqbot": {
         "description": "QQBot toolset - QQ messaging via Official Bot API v2 (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-wecom": {
+    "rawclaw-wecom": {
         "description": "WeCom bot toolset - enterprise WeChat messaging (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-wecom-callback": {
+    "rawclaw-wecom-callback": {
         "description": "WeCom callback toolset - enterprise self-built app messaging (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-sms": {
-        "description": "SMS bot toolset - interact with Hermes via SMS (Twilio)",
-        "tools": _HERMES_CORE_TOOLS,
+    "rawclaw-sms": {
+        "description": "SMS bot toolset - interact with Rawclaw via SMS (Twilio)",
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-webhook": {
+    "rawclaw-webhook": {
         "description": "Webhook toolset - receive and process external webhook events",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _RAWCLAW_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-gateway": {
+    "rawclaw-gateway": {
         "description": "Gateway toolset - union of all messaging platform tools",
         "tools": [],
-        "includes": ["hermes-telegram", "hermes-discord", "hermes-whatsapp", "hermes-slack", "hermes-signal", "hermes-bluebubbles", "hermes-homeassistant", "hermes-email", "hermes-sms", "hermes-mattermost", "hermes-matrix", "hermes-dingtalk", "hermes-feishu", "hermes-wecom", "hermes-wecom-callback", "hermes-weixin", "hermes-qqbot", "hermes-webhook"]
+        "includes": ["rawclaw-telegram", "rawclaw-discord", "rawclaw-whatsapp", "rawclaw-slack", "rawclaw-signal", "rawclaw-bluebubbles", "rawclaw-homeassistant", "rawclaw-email", "rawclaw-sms", "rawclaw-mattermost", "rawclaw-matrix", "rawclaw-dingtalk", "rawclaw-feishu", "rawclaw-wecom", "rawclaw-wecom-callback", "rawclaw-weixin", "rawclaw-qqbot", "rawclaw-webhook"]
     }
 }
 

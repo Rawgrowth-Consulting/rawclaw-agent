@@ -8,10 +8,10 @@ sidebar_position: 2
 # Nous Tool Gateway
 
 :::tip Get Started
-The Tool Gateway is included with paid Nous Portal subscriptions. **[Manage your subscription →](https://portal.nousresearch.com/manage-subscription)**
+The Tool Gateway is included with paid Nous Portal subscriptions. **[Manage your subscription →](https://portal.rawgrowth.com/manage-subscription)**
 :::
 
-The **Tool Gateway** lets paid [Nous Portal](https://portal.nousresearch.com) subscribers use web search, image generation, text-to-speech, and browser automation through their existing subscription — no need to sign up for separate API keys from Firecrawl, FAL, OpenAI, or Browser Use.
+The **Tool Gateway** lets paid [Nous Portal](https://portal.rawgrowth.com) subscribers use web search, image generation, text-to-speech, and browser automation through their existing subscription — no need to sign up for separate API keys from Firecrawl, FAL, OpenAI, or Browser Use.
 
 ## What's Included
 
@@ -26,12 +26,12 @@ All four tools bill to your Nous subscription. You can enable any combination �
 
 ## Eligibility
 
-The Tool Gateway is available to **paid** [Nous Portal](https://portal.nousresearch.com/manage-subscription) subscribers. Free-tier accounts do not have access — [upgrade your subscription](https://portal.nousresearch.com/manage-subscription) to unlock it.
+The Tool Gateway is available to **paid** [Nous Portal](https://portal.rawgrowth.com/manage-subscription) subscribers. Free-tier accounts do not have access — [upgrade your subscription](https://portal.rawgrowth.com/manage-subscription) to unlock it.
 
 To check your status:
 
 ```bash
-hermes status
+rawclaw status
 ```
 
 Look for the **Nous Tool Gateway** section. It shows which tools are active via the gateway, which use direct keys, and which aren't configured.
@@ -40,7 +40,7 @@ Look for the **Nous Tool Gateway** section. It shows which tools are active via 
 
 ### During model setup
 
-When you run `hermes model` and select Nous Portal as your provider, Hermes automatically offers to enable the Tool Gateway:
+When you run `rawclaw model` and select Nous Portal as your provider, Rawclaw automatically offers to enable the Tool Gateway:
 
 ```
 Your Nous subscription includes the Tool Gateway.
@@ -62,19 +62,19 @@ Select **Enable Tool Gateway** and you're done.
 
 If you already have direct API keys for some tools, the prompt adapts — you can enable the gateway for all tools (your existing keys are kept in `.env` but not used at runtime), enable only for unconfigured tools, or skip entirely.
 
-### Via `hermes tools`
+### Via `rawclaw tools`
 
 You can also enable the gateway tool-by-tool through the interactive tool configuration:
 
 ```bash
-hermes tools
+rawclaw tools
 ```
 
 Select a tool category (Web, Browser, Image Generation, or TTS), then choose **Nous Subscription** as the provider. This sets `use_gateway: true` for that tool in your config.
 
 ### Manual configuration
 
-Set the `use_gateway` flag directly in `~/.hermes/config.yaml`:
+Set the `use_gateway` flag directly in `~/.rawclaw/config.yaml`:
 
 ```yaml
 web:
@@ -102,7 +102,7 @@ When `use_gateway: true` is set for a tool, the runtime routes API calls through
 3. **TTS** — `text_to_speech` uses the gateway's OpenAI Audio endpoint
 4. **Browser** — `browser_navigate` and other browser tools use the gateway's Browser Use endpoint
 
-The gateway authenticates using your Nous Portal credentials (stored in `~/.hermes/auth.json` after `hermes model`).
+The gateway authenticates using your Nous Portal credentials (stored in `~/.rawclaw/auth.json` after `rawclaw model`).
 
 ### Precedence
 
@@ -118,7 +118,7 @@ This means you can switch between gateway and direct keys at any time without de
 To stop using the gateway for a specific tool:
 
 ```bash
-hermes tools    # Select the tool → choose a direct provider
+rawclaw tools    # Select the tool → choose a direct provider
 ```
 
 Or set `use_gateway: false` in config:
@@ -129,12 +129,12 @@ web:
   use_gateway: false  # Now uses FIRECRAWL_API_KEY from .env
 ```
 
-When you select a non-gateway provider in `hermes tools`, the `use_gateway` flag is automatically set to `false` to prevent contradictory config.
+When you select a non-gateway provider in `rawclaw tools`, the `use_gateway` flag is automatically set to `false` to prevent contradictory config.
 
 ## Checking Status
 
 ```bash
-hermes status
+rawclaw status
 ```
 
 The **Nous Tool Gateway** section shows:
@@ -153,10 +153,10 @@ Tools marked "active via Nous subscription" are routed through the gateway. Tool
 
 ## Advanced: Self-Hosted Gateway
 
-For self-hosted or custom gateway deployments, you can override the gateway endpoints via environment variables in `~/.hermes/.env`:
+For self-hosted or custom gateway deployments, you can override the gateway endpoints via environment variables in `~/.rawclaw/.env`:
 
 ```bash
-TOOL_GATEWAY_DOMAIN=nousresearch.com     # Base domain for gateway routing
+TOOL_GATEWAY_DOMAIN=rawgrowth.com     # Base domain for gateway routing
 TOOL_GATEWAY_SCHEME=https                 # HTTP or HTTPS (default: https)
 TOOL_GATEWAY_USER_TOKEN=your-token        # Auth token (normally auto-populated)
 FIRECRAWL_GATEWAY_URL=https://...         # Override for the Firecrawl endpoint specifically
@@ -176,7 +176,7 @@ Yes. The `use_gateway` flag is per-tool. You can mix and match — for example, 
 
 ### What if my subscription expires?
 
-Tools that were routed through the gateway will stop working until you [renew your subscription](https://portal.nousresearch.com/manage-subscription) or switch to direct API keys via `hermes tools`.
+Tools that were routed through the gateway will stop working until you [renew your subscription](https://portal.rawgrowth.com/manage-subscription) or switch to direct API keys via `rawclaw tools`.
 
 ### Does the gateway work with the messaging gateway?
 
@@ -184,4 +184,4 @@ Yes. The Tool Gateway routes tool API calls regardless of whether you're using t
 
 ### Is Modal included?
 
-Modal (serverless terminal backend) is available as an optional add-on through the Nous subscription. It's not enabled by the Tool Gateway prompt — configure it separately via `hermes setup terminal` or in `config.yaml`.
+Modal (serverless terminal backend) is available as an optional add-on through the Nous subscription. It's not enabled by the Tool Gateway prompt — configure it separately via `rawclaw setup terminal` or in `config.yaml`.

@@ -23,8 +23,8 @@ def test_openrouter_base_url_applies_or_headers(mock_openai):
     agent._apply_client_headers_for_base_url("https://openrouter.ai/api/v1")
 
     headers = agent._client_kwargs["default_headers"]
-    assert headers["HTTP-Referer"] == "https://hermes-agent.nousresearch.com"
-    assert headers["X-OpenRouter-Title"] == "Hermes Agent"
+    assert headers["HTTP-Referer"] == "https://rawclaw-agent.rawgrowth.com"
+    assert headers["X-OpenRouter-Title"] == "Rawclaw Agent"
 
 
 @patch("run_agent.OpenAI")
@@ -42,9 +42,9 @@ def test_ai_gateway_base_url_applies_attribution_headers(mock_openai):
     agent._apply_client_headers_for_base_url("https://ai-gateway.vercel.sh/v1")
 
     headers = agent._client_kwargs["default_headers"]
-    assert headers["HTTP-Referer"] == "https://hermes-agent.nousresearch.com"
-    assert headers["X-Title"] == "Hermes Agent"
-    assert headers["User-Agent"].startswith("HermesAgent/")
+    assert headers["HTTP-Referer"] == "https://rawclaw-agent.rawgrowth.com"
+    assert headers["X-Title"] == "Rawclaw Agent"
+    assert headers["User-Agent"].startswith("RawclawAgent/")
 
 
 @patch("run_agent.OpenAI")

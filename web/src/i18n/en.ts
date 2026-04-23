@@ -45,12 +45,12 @@ export const en: Translations = {
   },
 
   app: {
-    brand: "Hermes Agent",
+    brand: "Rawclaw Agent",
     brandShort: "HA",
     webUi: "Web UI",
     footer: {
-      name: "Hermes Agent",
-      org: "Nous Research",
+      name: "Rawclaw Agent",
+      org: "Rawgrowth Consulting",
     },
     nav: {
       status: "Status",
@@ -92,8 +92,8 @@ export const en: Translations = {
     starting: "Starting",
     startedInBackground: "Started in background — check logs for progress",
     stopped: "Stopped",
-    updateHermes: "Update Hermes",
-    updatingHermes: "Updating Hermes…",
+    updateRawclaw: "Update Rawclaw",
+    updatingRawclaw: "Updating Rawclaw…",
     waitingForOutput: "Waiting for output…",
   },
 
@@ -182,7 +182,7 @@ export const en: Translations = {
     searchPlaceholder: "Search skills and toolsets...",
     enabledOf: "{enabled}/{total} enabled",
     all: "All",
-    noSkills: "No skills found. Skills are loaded from ~/.hermes/skills/",
+    noSkills: "No skills found. Skills are loaded from ~/.rawclaw/skills/",
     noSkillsMatch: "No skills match your search or filter.",
     skillCount: "{count} skill{s}",
     resultCount: "{count} result{s}",
@@ -196,7 +196,7 @@ export const en: Translations = {
   },
 
   config: {
-    configPath: "~/.hermes/config.yaml",
+    configPath: "~/.rawclaw/config.yaml",
     exportConfig: "Export config as JSON",
     importConfig: "Import config from JSON",
     resetDefaults: "Reset to defaults",

@@ -29,13 +29,13 @@ def _load_terminalbench_module(monkeypatch):
     class _AgentResult:
         pass
 
-    class _HermesAgentLoop:
+    class _RawclawAgentLoop:
         pass
 
-    class _HermesAgentBaseEnv:
+    class _RawclawAgentBaseEnv:
         pass
 
-    class _HermesAgentEnvConfig:
+    class _RawclawAgentEnvConfig:
         pass
 
     class _ToolContext:
@@ -56,12 +56,12 @@ def _load_terminalbench_module(monkeypatch):
         "environments.agent_loop": _stub_module(
             "environments.agent_loop",
             AgentResult=_AgentResult,
-            HermesAgentLoop=_HermesAgentLoop,
+            RawclawAgentLoop=_RawclawAgentLoop,
         ),
-        "environments.hermes_base_env": _stub_module(
-            "environments.hermes_base_env",
-            HermesAgentBaseEnv=_HermesAgentBaseEnv,
-            HermesAgentEnvConfig=_HermesAgentEnvConfig,
+        "environments.rawclaw_base_env": _stub_module(
+            "environments.rawclaw_base_env",
+            RawclawAgentBaseEnv=_RawclawAgentBaseEnv,
+            RawclawAgentEnvConfig=_RawclawAgentEnvConfig,
         ),
         "environments.tool_context": _stub_module(
             "environments.tool_context",
